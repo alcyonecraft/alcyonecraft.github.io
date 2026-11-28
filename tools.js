@@ -179,9 +179,13 @@
 
     if (baselineNumbers !== null && text.trim()) {
       const same = baselineNumbers.length === nums.length && baselineNumbers.every(function (v, i) { return v === nums[i]; });
-      deaiStatus.textContent = same
-        ? "Numeric guard PASS: all " + nums.length + " numeric values preserved."
-        : "Numeric guard ALERT: baseline had " + baselineNumbers.length + " numbers, current text has " + nums.length + ".";
+      if (same) {
+        deaiStatus.textContent = "Numeric guard PASS: all " + nums.length + " numeric values preserved.";
+      } else if (baselineNumbers.length === nums.length) {
+        deaiStatus.textContent = "Numeric guard ALERT: value mismatch detected while preserving count (" + nums.length + " tokens).";
+      } else {
+        deaiStatus.textContent = "Numeric guard ALERT: baseline had " + baselineNumbers.length + " numbers, current text has " + nums.length + ".";
+      }
     }
   }
 
