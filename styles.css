@@ -161,10 +161,13 @@ h1 {
   align-items: center;
 }
 
-.bundle-card img {
+.bundle-card img,
+.bundle-video {
   width: 100%;
   border-radius: 8px;
   border: 1px solid var(--border);
+  display: block;
+  background: #faf9f6;
 }
 
 .grid {
