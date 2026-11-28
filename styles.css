@@ -553,3 +553,56 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+.promo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.promo-bar .pill {
+  margin-bottom: 0;
+}
+
+.promo-copy-btn {
+  border: 1px solid rgba(142, 44, 54, 0.22);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.promo-copy-btn:hover {
+  border-color: var(--rose-ink);
+}
+
+.promo-copy-btn.is-copied,
+.price-code-btn.is-copied {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.price-code-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.price-code-btn:hover {
+  border-color: var(--accent);
+}
+
+.copy-toast {
+  font-size: 0.84rem;
+  color: var(--accent);
+  font-weight: 600;
+}
