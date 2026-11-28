@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Browser Academic Tools — De-AI Linter, 7 pt Font Calibrator &amp; LaTeX Escaper | Alcyone</title>
+  <meta name="description" content="Zero-upload client-side research utilities: detect LLM prose clichés without altering p-values, calibrate Matplotlib/ggplot2 font sizes for >=7 pt print legibility, and escape LaTeX booktabs cells safely." />
+  <link rel="canonical" href="https://alcyonecraft.github.io/tools.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alcyone Free Academic Browser Tools (100% Client-Side)" />
+  <meta property="og:description" content="Audit academic manuscripts for LLM clichés &amp; placeholder leaks, calibrate >=7 pt journal print typography, and escape LaTeX table cells locally." />
+  <meta property="og:url" content="https://alcyonecraft.github.io/tools.html" />
+  <meta property="og:image" content="https://alcyonecraft.github.io/assets/bundle_thumb.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">ALCYONE</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="tools.html">Free Tools</a>
+        <a href="index.html#bundle">7-in-1 Bundle</a>
+        <a href="index.html#pricing">Catalog</a>
+        <a href="https://alcyonecraft.hashnode.dev" target="_blank" rel="noopener">Guides</a>
+        <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom: 12px;">
+      <span class="privacy-badge">Runs 100% locally in your browser · Zero manuscript text uploaded</span>
+      <h1>Free Manuscript &amp; Figure QA Utilities</h1>
+      <p class="subtitle">
+        Catch LLM prose clichés and numeric drift before submission, calibrate Matplotlib or ggplot2 typography above the 7 pt print floor, and copy OT1-safe LaTeX table cells in seconds.
+      </p>
+    </section>
+
+    <section class="tabs-shell">
+      <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Free academic utilities">
+        <button type="button" role="tab" id="tab-deai" aria-selected="true" focusgroupstart>De-AI &amp; Numeric Linter</button>
+        <button type="button" role="tab" id="tab-fonts" aria-selected="false">Print-Width Font Calibrator</button>
+        <button type="button" role="tab" id="tab-latex" aria-selected="false">Palette &amp; LaTeX Escaper</button>
+      </div>
+
+      <div role="tabpanel" id="panel-deai" aria-labelledby="tab-deai" tabindex="0">
+        <div class="panel-card">
+          <h2 class="section-title">Academic De-AI Prose &amp; Numeric Guard</h2>
+          <p class="section-sub">Flags 30+ common LLM filler expressions and leftover TODO markers while preserving every number, sample size, CI, and P value.</p>
+
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <button type="button" class="btn btn-primary" id="btn-load-sample">Load Sample Abstract</button>
+            <button type="button" class="btn" id="btn-save-baseline">Save Numeric Baseline</button>
+            <button type="button" class="btn" id="btn-copy-audit">Copy Audit Summary</button>
+            <button type="button" class="btn" id="btn-clear-deai">Clear</button>
+          </div>
+
+          <div class="tool-grid">
+            <div>
+              <label class="tool-label" for="deai-input">Paste your abstract, Methods, or Rebuttal text</label>
+              <textarea id="deai-input" class="tool-textarea" placeholder="Paste draft prose here or click 'Load Sample Abstract'..."></textarea>
+              <p class="status-note" id="deai-status" role="status" aria-live="polite"></p>
+            </div>
+            <div>
+              <div class="stat-strip">
+                <div class="stat-box"><span class="stat-value" id="stat-cliches">0</span><span class="stat-label">Clichés Flagged</span></div>
+                <div class="stat-box"><span class="stat-value" id="stat-placeholders">0</span><span class="stat-label">Unresolved Tags</span></div>
+                <div class="stat-box"><span class="stat-value" id="stat-numbers">0</span><span class="stat-label">Numeric Tokens</span></div>
+              </div>
+              <span class="tool-label">Highlighted Review &amp; Numeric Guard</span>
+              <div id="deai-highlight" class="highlight-box" aria-live="polite">Paste text to highlight flagged clichés and placeholders safely.</div>
+              <ul id="deai-findings" class="findings-list"></ul>
+            </div>
+          </div>
+
+          <div class="tool-cta">
+            <span>Need automated CI/CLI checks, Crossref &amp; OpenAlex 5-state DOI verification, and Cursor/Claude rules?</span>
+            <div class="btn-row">
+              <a class="btn" href="https://github.com/alcyonecraft/academic-agent-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=deai_tool" target="_blank" rel="noopener">Free MIT CLI Repo</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/academic-agent-skill-pack?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=deai_tool" target="_blank" rel="noopener">Full Skill Pack (LAUNCH20: 20% Off)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-fonts" aria-labelledby="tab-fonts" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="section-title">Journal Print-Width Font Calibrator (&gt;= 7 pt)</h2>
+          <p class="section-sub">Calculate exact Matplotlib <code>rcParams</code> and R <code>ggplot2</code> font sizes so scaled two-column PDFs never fail legibility checks.</p>
+
+          <div class="form-row">
+            <div>
+              <label class="tool-label" for="journal-preset">Target Column Width Preset</label>
+              <select id="journal-preset" class="tool-select">
+                <option value="6.50">A4 Full Text Width (6.50 in)</option>
+                <option value="7.20">Nature / Lancet Double Column (7.20 in)</option>
+                <option value="7.16">IEEE / CVPR Double Column (7.16 in)</option>
+                <option value="3.50">Single Column Figure (3.50 in)</option>
+              </select>
+            </div>
+            <div>
+              <label class="tool-label" for="canvas-width">Drawing Canvas Width (inches)</label>
+              <input id="canvas-width" class="tool-input" type="number" min="3.0" max="20.0" step="0.1" value="9.6" />
+            </div>
+            <div>
+              <label class="tool-label" for="min-print-pt">Minimum Print Floor (pt)</label>
+              <input id="min-print-pt" class="tool-input" type="number" min="6.0" max="10.0" step="0.5" value="7.0" />
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-box"><span class="stat-value" id="calc-scale">0.677x</span><span class="stat-label">Print Scale Factor</span></div>
+            <div class="stat-box"><span class="stat-value" id="calc-base-pt">10.5 pt</span><span class="stat-label">Canvas Base / Tick Font</span></div>
+            <div class="stat-box"><span class="stat-value" id="calc-panel-pt">15.0 pt</span><span class="stat-label">Bold Panel Letter (A/B/C)</span></div>
+          </div>
+
+          <span class="tool-label">Python (<code>matplotlib.rcParams</code> + TrueType PDF)</span>
+          <pre id="code-python" class="code-preview"></pre>
+          <button type="button" class="btn" id="btn-copy-py">Copy Python Snippet</button>
+
+          <span class="tool-label" style="margin-top: 16px;">R (<code>ggplot2</code> + <code>theme_classic</code>)</span>
+          <pre id="code-r" class="code-preview"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-copy-r">Copy R Snippet</button>
+            <span class="status-note" id="font-status" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="tool-cta">
+            <span>Skip manual layout debugging with 8 Python &amp; 6 R ready-to-run journal templates + automated overlap QA.</span>
+            <div class="btn-row">
+              <a class="btn" href="https://github.com/alcyonecraft/publication-figure-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Free Python MIT Repo</a>
+              <a class="btn" href="https://github.com/alcyonecraft/r-biomed-figure-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Free R MIT Repo</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/complete-researcher-suite?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">7-in-1 Suite (LAUNCH20)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-latex" aria-labelledby="tab-latex" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="section-title">Soft-Academic Dual-Tone Palette &amp; OT1-Safe LaTeX Escaper</h2>
+          <p class="section-sub">Click any fill/stroke pair to copy hex values, or sanitize raw P-value / threshold strings so classic LaTeX never renders <code>&lt;</code> as an inverted <code>!</code>.</p>
+
+          <div id="swatch-grid" class="swatch-grid"></div>
+
+          <div class="tool-grid">
+            <div>
+              <label class="tool-label" for="latex-input">Raw table cell or text (e.g. <code>Age &gt;= 65, P &lt; 0.001, 14.2% CI</code>)</label>
+              <textarea id="latex-input" class="tool-textarea" style="min-height: 130px;">Proposed Model (&lt; 5M params) · Age &gt;= 65 · P &lt; 0.001 · +12.4% &amp; score_1</textarea>
+            </div>
+            <div>
+              <label class="tool-label" for="latex-output">OT1-Safe LaTeX Output</label>
+              <pre id="latex-output" class="code-preview" style="min-height: 130px; margin-top: 0;"></pre>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-copy-latex">Copy Safe LaTeX</button>
+                <span class="status-note" id="latex-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-cta">
+            <span>Automate full Clinical Table 1, ML best-bold/2nd-underline benchmarks &amp; Word <code>.docx</code> export directly from pandas.</span>
+            <div class="btn-row">
+              <a class="btn" href="https://github.com/alcyonecraft/journal-tables-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=latex_tool" target="_blank" rel="noopener">Free Tables MIT Repo</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/journal-tables-kit?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=latex_tool" target="_blank" rel="noopener">Full Tables Kit (LAUNCH20)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Alcyone (alcyonecraft). 100% browser-local academic utilities.</span>
+      <div class="footer-links">
+        <a href="index.html">Catalog</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+        <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="tools.js"></script>
+</body>
+</html>
