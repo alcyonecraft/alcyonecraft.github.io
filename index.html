@@ -42,6 +42,49 @@
           "price": "0",
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "Product",
+        "name": "Alcyone Complete Researcher Suite (7-in-1 Bundle)",
+        "description": "Python Matplotlib & R ggplot2 figure templates, AI agent citation guardrails, automated LaTeX/Word three-line tables, zero-blue rebuttal class, pure-white slides, and PRISMA 2020 toolkit.",
+        "image": "https://alcyonecraft.github.io/assets/bundle_thumb.png",
+        "brand": { "@type": "Brand", "name": "Alcyone" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://alcyonecraft.gumroad.com/l/complete-researcher-suite",
+          "priceCurrency": "USD",
+          "price": "69.00",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is included free under MIT vs. the paid kits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every kit has an open-source MIT Starter repository on GitHub plus free zero-upload browser QA tools. Paid Gumroad kits expand those starters with complete multi-template galleries, automated bounding-box figure QA, Word three-line table export, and full LaTeX/Beamer classes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the browser toolkit upload my manuscript or clinical numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The De-AI Linter, 7 pt Font Calibrator, and LaTeX Escaper run 100% locally inside your browser with zero network requests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which license should I choose: Personal or 10-Seat Lab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Personal licenses cover one researcher across unlimited manuscripts; 10-Seat Lab licenses cover an entire research group or lab."
+            }
+          }
+        ]
       }
     ]
   }
@@ -53,9 +96,11 @@
       <a class="brand" href="index.html">ALCYONE</a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="tools.html">Free Tools</a>
+        <a href="#gallery">Gallery</a>
         <a href="#bundle">7-in-1 Bundle</a>
         <a href="#pricing">Catalog</a>
-        <a href="https://alcyonecraft.hashnode.dev" target="_blank" rel="noopener">Guides</a>
+        <a href="guides.html">Guides</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
         <a href="https://alcyonecraft.gumroad.com/?utm_source=website&amp;utm_medium=nav&amp;utm_campaign=store_top" target="_blank" rel="noopener">Store</a>
       </nav>
@@ -217,12 +262,78 @@
           Read full reproducible guides for Python, R, LaTeX, and AI citation verification, or follow daily figure makeovers.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://alcyonecraft.hashnode.dev" target="_blank" rel="noopener">Alcyone Research Craft (Hashnode)</a>
+          <a class="btn btn-primary" href="guides.html">Read Cheat Sheets &amp; Guides</a>
+          <a class="btn" href="https://alcyonecraft.hashnode.dev" target="_blank" rel="noopener">Hashnode Blog</a>
           <a class="btn" href="https://dev.to/alcyo_a702f7e3a9d20a" target="_blank" rel="noopener">Dev.to Articles</a>
           <a class="btn" href="https://bsky.app/profile/alcyonecraft.bsky.social" target="_blank" rel="noopener">Bluesky (@alcyonecraft)</a>
           <a class="btn" href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub Organization</a>
         </div>
       </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2 class="section-title">Visual Proof: Default Output vs. Print-Calibrated Craft</h2>
+      <p class="section-sub">Every asset below renders reproducibly from script at 400 dpi PNG and TrueType vector PDF (`pdf.fonttype = 42`).</p>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="assets/compare_forest.png" alt="Before vs After Subgroup Hazard Ratio Forest Plot" width="1280" height="720" loading="lazy" />
+          <figcaption>
+            <strong>Subgroup Forest Plot</strong> — Eliminates tiny 4 pt labels and heavy grids in favor of aligned tables and >= 7 pt Arial typography.
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/compare_roc.png" alt="Before vs After Dual-Panel ROC and PR Curves" width="1280" height="720" loading="lazy" />
+          <figcaption>
+            <strong>Multi-Model ROC &amp; PR Curves</strong> — Dual-tone desaturated fills, matched strokes, and zero legend collisions.
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/preview_tables.png" alt="Automated Clinical Table 1 and ML Benchmark Three-Line Tables" width="1280" height="900" loading="lazy" />
+          <figcaption>
+            <strong>LaTeX + Word Three-Line Tables</strong> — Auto-bolds column bests, underlines runner-ups, and formats Mean&plusmn;SD vs. Median [IQR].
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/preview_prisma.png" alt="Reproducible PRISMA 2020 Flowchart and RoB 2 Traffic-Light Plot" width="1280" height="900" loading="lazy" />
+          <figcaption>
+            <strong>PRISMA 2020 &amp; RoB 2</strong> — Deterministic RIS/BibTeX deduplication counts synced straight into publication-grade flow diagrams.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="faq" class="section accordion" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+      <details>
+        <summary>What is included free under MIT vs. the paid Gumroad kits?</summary>
+        <div class="faq-body">
+          <p>Every Alcyone kit has an open-source MIT Starter on <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a> plus the zero-upload <a href="tools.html">3-in-1 browser tools</a>. Paid kits expand those starters with complete 6-to-8 template galleries, automated bounding-box figure QA, simultaneous LaTeX + Word three-line export, and full class/style bundles.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does the free browser toolkit upload my manuscript text or clinical numbers?</summary>
+        <div class="faq-body">
+          <p>Never. All three utilities on <a href="tools.html">tools.html</a> execute strictly client-side in your browser memory with zero network calls or server logging.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Will the Python and R scripts pass strict journal font checks (no Type 3 fonts)?</summary>
+        <div class="faq-body">
+          <p>Yes. All Python templates enforce <code>pdf.fonttype = 42</code> (TrueType embedding) and calibrate axis/tick/annotation sizes for target 1-column (3.5 in) or 2-column (6.5 in) print widths above the 7 pt legibility floor.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Should I pick a Personal License or a 10-Seat Lab License?</summary>
+        <div class="faq-body">
+          <p>Personal covers a single researcher across unlimited manuscripts. The 10-Seat Lab tier covers up to 10 lab members and includes shared CI/workflow rules.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I apply code LAUNCH20 on single kits or the 7-in-1 Bundle?</summary>
+        <div class="faq-body">
+          <p>Yes. Enter <code>LAUNCH20</code> at Gumroad checkout for an extra 20% off any single kit or the $69 7-in-1 Complete Researcher Suite.</p>
+        </div>
+      </details>
     </section>
   </main>
 
