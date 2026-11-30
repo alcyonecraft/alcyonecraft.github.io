@@ -71,16 +71,36 @@
     }
   }
 
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
   function copyWithNote(text, statusEl, label) {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      statusEl.textContent = "Copy manually from box above.";
+    if (!statusEl) return;
+    const done = function () {
+      statusEl.textContent = "Copied " + label + ".";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        statusEl.textContent = fallbackCopy(text) ? "Copied " + label + "." : "Clipboard permission declined.";
+      });
       return;
     }
-    navigator.clipboard.writeText(text).then(function () {
-      statusEl.textContent = "Copied " + label + ".";
-    }).catch(function () {
-      statusEl.textContent = "Clipboard permission declined.";
-    });
+    statusEl.textContent = fallbackCopy(text) ? "Copied " + label + "." : "Copy manually from box above.";
   }
 
   // 2. Tab 1: Academic De-AI & Numeric Conservation Linter (pure DOM nodes, zero innerHTML)
@@ -189,12 +209,14 @@
     }
   }
 
+  const SAMPLE_ABSTRACT =
+    "In the ever-evolving landscape of clinical AI, our groundbreaking study delves into an intricate tapestry of multimodal biomarkers (n = 412, AUROC = 0.914, p < 0.001). " +
+    "It is worth noting that these findings underscore the crucial role of calibration, paving the way for [insert validation cohort]. TODO: verify hazard ratio 0.77 (95% CI 0.65-0.91).";
+
   if (deaiInput) {
     deaiInput.addEventListener("input", runDeaiScan);
     document.getElementById("btn-load-sample").addEventListener("click", function () {
-      deaiInput.value =
-        "In the ever-evolving landscape of clinical AI, our groundbreaking study delves into an intricate tapestry of multimodal biomarkers (n = 412, AUROC = 0.914, p < 0.001). " +
-        "It is worth noting that these findings underscore the crucial role of calibration, paving the way for [insert validation cohort]. TODO: verify hazard ratio 0.77 (95% CI 0.65-0.91).";
+      deaiInput.value = SAMPLE_ABSTRACT;
       baselineNumbers = null;
       deaiStatus.textContent = "Loaded sample abstract. Click 'Save Numeric Baseline' before editing.";
       runDeaiScan();
@@ -221,6 +243,25 @@
       baselineNumbers = null;
       deaiStatus.textContent = "";
       runDeaiScan();
+    });
+    if (!deaiInput.value.trim()) {
+      deaiInput.value = SAMPLE_ABSTRACT;
+      deaiStatus.textContent = "Live demo abstract loaded locally — paste your own text or click Clear.";
+      runDeaiScan();
+    }
+  }
+
+  const cliCopyStatus = document.getElementById("cli-copy-status");
+  const btnCopyPip = document.getElementById("btn-copy-pip");
+  const btnCopyLaunch20 = document.getElementById("btn-copy-launch20");
+  if (btnCopyPip) {
+    btnCopyPip.addEventListener("click", function () {
+      copyWithNote("pip install alcyone-prose-lint alcyone-fig-qa alcyone-cite-audit", cliCopyStatus, "pip install command");
+    });
+  }
+  if (btnCopyLaunch20) {
+    btnCopyLaunch20.addEventListener("click", function () {
+      copyWithNote("LAUNCH20", cliCopyStatus, "LAUNCH20 discount code");
     });
   }
 
