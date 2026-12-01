@@ -1,7 +1,7 @@
 (function () {
   if (location.protocol !== "https:") return;
 
-  var ENDPOINT = "https://alcyone-traffic-dashboard.cyibin06.workers.dev/api/hit";
+  var ENDPOINT = "https://alcyone-stats.pages.dev/api/hit";
 
   function sendBeacon(payload) {
     try {
