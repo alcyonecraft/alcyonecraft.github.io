@@ -34,7 +34,7 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Alcyone Free Academic Browser Tools",
+        "name": "Alcyone 6-in-1 Free Academic Browser Tools",
         "url": "https://alcyonecraft.github.io/tools.html",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any",
@@ -74,7 +74,7 @@
             "name": "Does the browser toolkit upload my manuscript or clinical numbers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The De-AI Linter, 7 pt Font Calibrator, and LaTeX Escaper run 100% locally inside your browser with zero network requests."
+              "text": "No. All 6 utilities (De-AI Linter, 7 pt Font Calibrator, LaTeX Escaper, BibTeX Retraction Verifier, CSV-to-Booktabs Builder, and Print DPI/Colorblindness QA) run 100% locally inside your browser."
             }
           },
           {
@@ -96,11 +96,11 @@
     <div class="container topbar-inner">
       <a class="brand" href="index.html">ALCYONE</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="tools.html">Free Tools</a>
+        <a href="tools.html">Free Tools (6-in-1)</a>
         <a href="#gallery">Gallery</a>
-        <a href="#bundle">7-in-1 Bundle</a>
+        <a href="#bundle">Bundle</a>
         <a href="#pricing">Catalog</a>
-        <a href="guides.html">Guides</a>
+        <a href="guides.html">Guides &amp; PDFs</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
         <a href="https://alcyonecraft.gumroad.com/?utm_source=website&amp;utm_medium=nav&amp;utm_campaign=store_top" target="_blank" rel="noopener">Store</a>
@@ -119,10 +119,24 @@
         Print-calibrated Python &amp; R plotting suites, automated LaTeX/Word three-line tables, PRISMA 2020 systematic review tooling, pure-white academic decks, and deterministic citation guardrails for AI coding agents.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="tools.html">Try Free Browser Tools</a>
-        <a class="btn" href="https://pypi.org/project/alcyone-prose-lint/?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=pypi_cli" target="_blank" rel="noopener">PyPI CLI: pip install alcyone-prose-lint</a>
+        <a class="btn btn-primary" href="tools.html">Try 6-in-1 Free Browser Tools</a>
+        <a class="btn" href="guides.html">Free Printable PDFs</a>
+        <a class="btn" href="https://github.com/alcyonecraft/paperguard-citecheck?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=b1_chrome" target="_blank" rel="noopener">Chrome Extension (MIT)</a>
+        <a class="btn" href="https://pypi.org/project/alcyone-prose-lint/?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=pypi_cli" target="_blank" rel="noopener">4 Open-Source PyPI CLIs</a>
         <a class="btn" href="https://alcyonecraft.gumroad.com/?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=store_browse" target="_blank" rel="noopener">Browse Gumroad Store</a>
-        <a class="btn" href="https://github.com/alcyonecraft" target="_blank" rel="noopener">Explore MIT Starters</a>
+      </div>
+    </section>
+
+    <section class="callout-strip" aria-label="Free printable PDFs and Chrome companion">
+      <div>
+        <span class="card-kicker">New Wave 3 Releases · 100% Free &amp; Open-Source</span>
+        <h2 class="section-title" style="margin-bottom: 4px;">6-in-1 QA Tools, Printable PDF Cheat Sheets &amp; PaperGuard Chrome MV3</h2>
+        <p class="section-sub" style="margin-bottom: 0;">Audit BibTeX DOIs against retractions, build best-bolded booktabs tables from CSV, test print DPI &amp; colorblindness, or grab our 2 printable submission PDFs.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="cheatsheet-specs.html">Journal Specs PDF</a>
+        <a class="btn" href="cheatsheet-rebuttal.html">20 Rebuttal Patterns PDF</a>
+        <a class="btn" href="https://github.com/alcyonecraft/paperguard-citecheck" target="_blank" rel="noopener">PaperGuard MV3</a>
       </div>
     </section>
 
@@ -246,11 +260,40 @@
           <div class="card-body">
             <span class="card-kicker">Systematic Reviews · Meta-Analysis</span>
             <h3>PRISMA 2020 &amp; Meta-Review Kit</h3>
-            <p>Zero-dep RIS/BibTeX deduplication CLI, 400 dpi PRISMA 2020 flow diagrams, RoB 2 traffic-light plots, and GRADE extraction templates.</p>
+            <p>Zero-dep RIS/BibTeX/NBIB deduplication CLI (<code>alcyone-prisma-dedup</code>), 400 dpi PRISMA 2020 flowcharts, RoB 2 plots, and GRADE tables.</p>
             <div class="price-row"><span class="price-now">$0 / $15 / $29</span><span class="price-was">$29 / $59</span></div>
             <div class="card-actions">
               <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/prisma2020-review-kit?utm_source=website&amp;utm_medium=landing&amp;utm_campaign=a8_card" target="_blank" rel="noopener">Get on Gumroad</a>
+              <a class="btn" href="https://github.com/alcyonecraft/alcyone-prisma-dedup" target="_blank" rel="noopener">Dedup CLI</a>
               <a class="btn" href="https://github.com/alcyonecraft/prisma2020-starter" target="_blank" rel="noopener">MIT Repo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/a9_thumb.png" alt="Alcyone Clinical Prediction Model Kit" width="600" height="480" loading="lazy" />
+          <div class="card-body">
+            <span class="card-kicker">New · Python + Pure ggplot2</span>
+            <h3>Clinical Prediction Model Kit</h3>
+            <p>TRIPOD calibration curves with bootstrap 95% CIs, Decision Curve Analysis (DCA), native vector nomograms, and clinical impact curves.</p>
+            <div class="price-row"><span class="price-now">$0 / $15 / $29</span><span class="price-was">$29 / $59</span></div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/alcyonecraft/clinical-prediction-starter?utm_source=website&amp;utm_medium=landing&amp;utm_campaign=a9_card" target="_blank" rel="noopener">Free MIT Starter</a>
+              <a class="btn" href="https://alcyonecraft.gumroad.com/l/clinical-prediction-kit?utm_source=website&amp;utm_medium=landing&amp;utm_campaign=a9_card" target="_blank" rel="noopener">Full A9 Kit</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/W3_compare_05_bibtex_retraction_audit.png" alt="PaperGuard CiteCheck Chrome MV3 Extension" width="600" height="360" loading="lazy" />
+          <div class="card-body">
+            <span class="card-kicker">New · Chrome MV3 Extension (MIT)</span>
+            <h3>PaperGuard / CiteCheck</h3>
+            <p>Live PubMed/arXiv/Scholar retraction badges, NCBI GEO sample-size companion, and Side Panel 5-state batch BibTeX auditor.</p>
+            <div class="price-row"><span class="price-now">$0 Open-Source</span><span class="price-was">MV3 Unpacked + Store ZIP</span></div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/alcyonecraft/paperguard-citecheck?utm_source=website&amp;utm_medium=landing&amp;utm_campaign=b1_card" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn" href="tools.html#panel-bib">Try Web Auditor</a>
             </div>
           </div>
         </article>
@@ -302,6 +345,18 @@
             <strong>PRISMA 2020 &amp; RoB 2</strong> — Deterministic RIS/BibTeX deduplication counts synced straight into publication-grade flow diagrams.
           </figcaption>
         </figure>
+        <figure class="gallery-card">
+          <img src="assets/W3_compare_01_calibration_dca.png" alt="Before vs After TRIPOD Calibration and Decision Curve Analysis" width="1280" height="720" loading="lazy" />
+          <figcaption>
+            <strong>TRIPOD Calibration &amp; DCA (A9)</strong> — Replaces cramped wrapper curves with calibrated net-benefit gain shading and clean legends.
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/W3_compare_04_csv_to_booktabs.png" alt="Before vs After CSV to Auto-Bolded Three-Line Booktabs Table" width="1280" height="720" loading="lazy" />
+          <figcaption>
+            <strong>CSV to Booktabs Builder</strong> — Converts raw CSV benchmarks into OT1-safe LaTeX booktabs with automatic best-bold &amp; runner-up underline.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -310,13 +365,13 @@
       <details>
         <summary>What is included free under MIT vs. the paid Gumroad kits?</summary>
         <div class="faq-body">
-          <p>Every Alcyone kit has an open-source MIT Starter on <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a> plus the zero-upload <a href="tools.html">3-in-1 browser tools</a>. Paid kits expand those starters with complete 6-to-8 template galleries, automated bounding-box figure QA, simultaneous LaTeX + Word three-line export, and full class/style bundles.</p>
+          <p>Every Alcyone kit has an open-source MIT Starter on <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a> plus the zero-upload <a href="tools.html">6-in-1 browser tools</a> and 2 printable PDF cheat sheets. Paid kits expand those starters with complete 6-to-8 template galleries, automated bounding-box figure QA, simultaneous LaTeX + Word three-line export, and full class/style bundles.</p>
         </div>
       </details>
       <details>
         <summary>Does the free browser toolkit upload my manuscript text or clinical numbers?</summary>
         <div class="faq-body">
-          <p>Never. All three utilities on <a href="tools.html">tools.html</a> execute strictly client-side in your browser memory with zero network calls or server logging.</p>
+          <p>Never. All six utilities on <a href="tools.html">tools.html</a> execute strictly client-side in your browser memory (the optional BibTeX Verifier queries only public DOIs directly against Crossref and OpenAlex).</p>
         </div>
       </details>
       <details>

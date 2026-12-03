@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Journal Figure &amp; Table Submission Specs Cheat Sheet | Alcyone</title>
+  <meta name="description" content="Exact column widths, minimum 7 pt print font scaling, DPI thresholds, and copy-ready Matplotlib/ggplot2/booktabs baselines across Nature, Lancet, NEJM, IEEE, and CVPR." />
+  <link rel="canonical" href="https://alcyonecraft.github.io/cheatsheet-specs.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">ALCYONE</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="tools.html">Free Tools (6-in-1)</a>
+        <a href="guides.html">Guides &amp; PDFs</a>
+        <a href="index.html#bundle">Bundle</a>
+        <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom: 16px;">
+      <span class="privacy-badge">Free Printable Reference · MIT Open Guide</span>
+      <h1>Journal Figure &amp; Table Submission Specs Cheat Sheet</h1>
+      <p class="subtitle">
+        Verified column widths, print-scaling font calibration (&ge; 7 pt floor), DPI thresholds, and copy-ready baselines for Nature, The Lancet, NEJM, Cell, IEEE/CVPR, and Elsevier.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="assets/guides/alcyone-journal-specs-cheatsheet.pdf" download>Download Printable 2-Page PDF</a>
+        <a class="btn" href="tools.html#panel-fonts">Open Live Font Calibrator</a>
+        <a class="btn" href="tools.html#panel-dpi">Open Print DPI &amp; Colorblind QA</a>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 8px;">
+      <h2 class="section-title">1. Major Venue Column Widths, DPI &amp; Format Rules</h2>
+      <div class="spec-table-wrap">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th>Venue / Publisher</th>
+              <th>1-Col Width</th>
+              <th>2-Col Width</th>
+              <th>Min Print Font</th>
+              <th>Line-Art / Photo DPI</th>
+              <th>Preferred Formats &amp; Key Rules</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Nature Portfolio</strong></td><td>89 mm (3.50 in)</td><td>183 mm (7.20 in)</td><td>5–7 pt (target 7 pt)</td><td>600 / 300 dpi</td><td>Vector PDF/EPS; Arial/Helvetica; bold panel letters</td></tr>
+            <tr><td><strong>The Lancet</strong></td><td>85 mm (3.35 in)</td><td>175 mm (6.89 in)</td><td>7–8 pt</td><td>600 / 300 dpi</td><td>Editable vector PDF/EPS; aligned risk tables under KM</td></tr>
+            <tr><td><strong>NEJM</strong></td><td>84 mm (3.31 in)</td><td>178 mm (7.01 in)</td><td>7 pt</td><td>600 / 300 dpi</td><td>Vector EPS/PDF; zero gridlines; aligned decimals</td></tr>
+            <tr><td><strong>Cell Press</strong></td><td>85 mm (3.35 in)</td><td>174 mm (6.85 in)</td><td>6–8 pt</td><td>500 / 300 dpi</td><td>RGB PDF/TIFF; Arial/Helvetica; borderless legends</td></tr>
+            <tr><td><strong>IEEE / CVPR</strong></td><td>88.9 mm (3.50 in)</td><td>181.9 mm (7.16 in)</td><td>7–8 pt</td><td>Vector / 300 dpi</td><td>TrueType fonts (<code>pdf.fonttype=42</code>); bold best, underline 2nd</td></tr>
+            <tr><td><strong>PLOS / Elsevier</strong></td><td>83–90 mm</td><td>173–190 mm</td><td>7–8 pt</td><td>300–600 dpi</td><td>TIFF/EPS/PDF; LZW OK; sRGB colorblind-safe</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">2. Print-Scaling Font Calibration Table</h2>
+      <div class="spec-table-wrap">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th>Drawing Canvas</th>
+              <th class="num">Scale to 6.50 in (A4)</th>
+              <th class="num">Scale to 7.20 in (2-Col)</th>
+              <th class="num">Base / Tick Font</th>
+              <th class="num">Axis Title Font</th>
+              <th class="num">Panel Letter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>8.0 in</td><td class="num">0.813x</td><td class="num">0.900x</td><td class="num">9.0 pt</td><td class="num">10.0 pt</td><td class="num">13.0 pt (bold)</td></tr>
+            <tr><td>9.6 in (Default)</td><td class="num">0.677x</td><td class="num">0.750x</td><td class="num">10.5 pt</td><td class="num">11.2 pt</td><td class="num">15.0 pt (bold)</td></tr>
+            <tr><td>11.0 in (Multi-Panel)</td><td class="num">0.591x</td><td class="num">0.655x</td><td class="num">12.0 pt</td><td class="num">13.0 pt</td><td class="num">17.0 pt (bold)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">3. Copy-Ready Python &amp; R Baselines</h2>
+      <div class="prose-card">
+        <span class="tool-label">Python (<code>matplotlib.rcParams</code> + TrueType PDF)</span>
+        <pre id="spec-py-code" class="code-preview">import matplotlib as mpl
+mpl.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "mathtext.fontset": "stixsans",
+    "font.size": 10.5,
+    "axes.labelsize": 11.2,
+    "xtick.labelsize": 10.0,
+    "ytick.labelsize": 10.0,
+    "axes.edgecolor": "#3A3A3A",
+    "axes.linewidth": 0.85,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "legend.frameon": False,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "savefig.dpi": 400,
+    "savefig.bbox": "tight",
+})</pre>
+        <div class="btn-row" style="margin-bottom: 18px;">
+          <button type="button" class="btn btn-primary" id="btn-copy-spec-py">Copy Python rcParams</button>
+          <span class="status-note" id="spec-copy-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <span class="tool-label">R (<code>ggplot2</code> + <code>theme_classic</code>)</span>
+        <pre id="spec-r-code" class="code-preview">library(ggplot2)
+theme_publication &lt;- function(base_size = 10.5) {
+  theme_classic(base_size = base_size, base_family = "Helvetica") +
+    theme(
+      text = element_text(colour = "#3A3A3A"),
+      axis.line = element_line(colour = "#3A3A3A", linewidth = 0.45),
+      axis.ticks = element_line(colour = "#3A3A3A", linewidth = 0.40),
+      axis.text = element_text(size = rel(0.95), colour = "#3A3A3A"),
+      axis.title = element_text(size = rel(1.07), face = "bold", colour = "#1F2226"),
+      legend.background = element_blank(),
+      legend.key = element_blank(),
+      panel.grid = element_blank()
+    )
+}</pre>
+        <button type="button" class="btn" id="btn-copy-spec-r">Copy R theme_publication</button>
+      </div>
+    </section>
+
+    <section class="callout-strip">
+      <div>
+        <span class="card-kicker">Complete Templates · Code LAUNCH20 for 20% Off</span>
+        <h2 class="section-title" style="margin-bottom: 4px;">Want ready-to-run templates for all 8 Python, 6 R &amp; 4 Clinical Prediction plots?</h2>
+        <p class="section-sub" style="margin-bottom: 0;">Includes automated bounding-box QA scripts, booktabs/Word three-line tables, and LaTeX rebuttal templates.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/complete-researcher-suite/LAUNCH20?utm_source=website&amp;utm_medium=cheatsheet&amp;utm_campaign=specs_pdf" target="_blank" rel="noopener">Get Full Suite (LAUNCH20)</a>
+        <a class="btn" href="cheatsheet-rebuttal.html">Next: 20 Rebuttal Patterns &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Alcyone (alcyonecraft). MIT Open Reference.</span>
+      <div class="footer-links">
+        <a href="index.html">Catalog</a>
+        <a href="tools.html">Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function copyText(text, label) {
+        var status = document.getElementById("spec-copy-status");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            status.textContent = "Copied " + label + ".";
+          });
+        }
+      }
+      document.getElementById("btn-copy-spec-py").addEventListener("click", function () {
+        copyText(document.getElementById("spec-py-code").textContent, "Python rcParams");
+      });
+      document.getElementById("btn-copy-spec-r").addEventListener("click", function () {
+        copyText(document.getElementById("spec-r-code").textContent, "R theme_publication");
+      });
+    })();
+  </script>
+  <script src="beacon.js" defer></script>
+</body>
+</html>

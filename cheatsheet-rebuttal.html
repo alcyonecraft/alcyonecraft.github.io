@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>20 High-Frequency Peer-Review Rebuttal Patterns (Zero-Cliché) | Alcyone</title>
+  <meta name="description" content="Copy-ready, evidence-first peer-review response templates covering external validation, selection bias, missing data, calibration, figure legibility, and polite scope pushback." />
+  <link rel="canonical" href="https://alcyonecraft.github.io/cheatsheet-rebuttal.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">ALCYONE</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="tools.html">Free Tools (6-in-1)</a>
+        <a href="guides.html">Guides &amp; PDFs</a>
+        <a href="index.html#bundle">Bundle</a>
+        <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom: 16px;">
+      <span class="privacy-badge">Free Printable Reference · Zero LLM Clichés</span>
+      <h1>20 Peer-Review Rebuttal Patterns &amp; Response Scripts</h1>
+      <p class="subtitle">
+        Evidence-first academic phrasing organized by critique category—filter by topic, copy any response block, or download the 4-page printable PDF.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="assets/guides/alcyone-rebuttal-20-patterns.pdf" download>Download Printable 4-Page PDF</a>
+        <a class="btn" href="tools.html#panel-deai">Check Rebuttal with De-AI Linter</a>
+        <a class="btn" href="https://github.com/alcyonecraft/latex-rebuttal-starter" target="_blank" rel="noopener">Free LaTeX Rebuttal MIT Repo</a>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 8px;">
+      <div class="filter-bar">
+        <input id="reb-search" class="tool-input" type="search" placeholder="Search critiques (e.g. validation, missing data, calibration, out-of-scope)..." style="flex: 1 1 280px;" />
+        <select id="reb-group" class="tool-select" style="flex: 0 1 260px;">
+          <option value="all">All 20 Patterns (Groups A–D)</option>
+          <option value="A">Group A: Study Design &amp; Validation (01–05)</option>
+          <option value="B">Group B: Statistics &amp; Missing Data (06–10)</option>
+          <option value="C">Group C: Figures &amp; Reporting (11–15)</option>
+          <option value="D">Group D: Polite Scope Pushback (16–20)</option>
+        </select>
+        <span class="status-note" id="reb-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div id="reb-list" class="pattern-grid"></div>
+    </section>
+
+    <section class="callout-strip">
+      <div>
+        <span class="card-kicker">LaTeX Rebuttal Kit · Code LAUNCH20 for 20% Off</span>
+        <h2 class="section-title" style="margin-bottom: 4px;">Auto-number <code>R1-C1</code> responses with gray reviewer quote boxes &amp; one-line revision color toggle</h2>
+        <p class="section-sub" style="margin-bottom: 0;">Zero fragile TeX dependencies; compiles cleanly on Overleaf, TeX Live, and MiKTeX.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/latex-rebuttal-template/LAUNCH20?utm_source=website&amp;utm_medium=cheatsheet&amp;utm_campaign=rebuttal_pdf" target="_blank" rel="noopener">Full LaTeX Rebuttal Kit</a>
+        <a class="btn" href="cheatsheet-specs.html">&larr; Journal Specs Cheat Sheet</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Alcyone (alcyonecraft). MIT Open Reference.</span>
+      <div class="footer-links">
+        <a href="index.html">Catalog</a>
+        <a href="tools.html">Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var PATTERNS = [
+        { g: "A", t: "01. Request for External Validation Cohort When None Exists", c: "The findings are promising, but lack validation in an independent external cohort.", s: "We agree that external validation is essential before clinical deployment. Because an independent multi-center cohort is unavailable under the current IRB protocol, we added temporal split validation (training vs. held-out test year, n = [N]) and 1,000-resample optimism-corrected bootstrap metrics, and framed prospective external testing as a primary limitation.", a: "Methods (Validation Strategy), Table [X], Discussion (Limitations)" },
+        { g: "A", t: "02. Concern About Retrospective Selection Bias", c: "Retrospective single-center enrollment introduces selection bias.", s: "To quantify potential selection bias, we added a STROBE-compliant exclusion flow diagram and compared baseline age, sex, and disease severity between included (n = [N1]) and excluded (n = [N2]) patients in Supplementary Table S[X]. Standardized mean differences remained below [0.10] across key covariates.", a: "Results (Study Population), Figure S[X], Table S[X]" },
+        { g: "A", t: "03. Sample Size Justification / Statistical Power", c: "No a priori sample size calculation is reported; the study may be underpowered.", s: "We added a post-hoc precision and minimum detectable effect-size analysis in Methods. With n = [N] events and [K] candidate predictors, the events-per-variable ratio is [EPV], providing [80%] power at alpha = 0.05 to detect an odds ratio >= [OR].", a: "Methods (Sample Size & Power)" },
+        { g: "A", t: "04. Missing Comparison Against a Recent Baseline Model", c: "The authors did not compare their method against [Method X].", s: "We implemented and evaluated [Method X] using its official code and identical train/test splits under matching hyperparameter budgets. Across all [N] test samples, our model improved AUROC from [0.812] to [0.864] (DeLong P = [0.008]) and lowered Brier score from [0.168] to [0.132].", a: "Table [X], Methods (Baselines)" },
+        { g: "A", t: "05. Unclear Inclusion / Exclusion Cutoff Rationale", c: "Why were patients with [Condition Y] or follow-up < [T] days excluded?", s: "Patients with [Condition Y] were excluded a priori because [clinical/biological mechanism] alters the primary endpoint independently of exposure. To verify robustness, we ran a sensitivity analysis retaining those n = [N] cases; the primary effect estimate remained consistent (adjusted HR [1.41] vs. [1.44]).", a: "Methods (Eligibility), Supplementary Table S[X]" },
+        { g: "B", t: "06. Handling of Missing Covariate Data", c: "Complete-case analysis may bias estimates; how was missingness handled?", s: "Covariate missingness ranged from [1.2%] to [8.4%] (Supplementary Table S[X]). We replaced complete-case deletion with chained-equations multiple imputation (m = [20] datasets, pooled via Rubin's rules). Pooled estimates matched the complete-case direction and significance (Table [X]).", a: "Methods (Missing Data), Table [X], Table S[X]" },
+        { g: "B", t: "07. Multiple Hypothesis Testing / False Discovery Control", c: "Multiple subgroup/biomarker tests were run without multiplicity correction.", s: "We now apply Benjamini-Hochberg false discovery rate (FDR) correction across all [K] prespecified comparisons and report both raw P values and FDR-adjusted q values in Table [X]. Only findings with q < 0.05 are interpreted as confirmatory.", a: "Methods (Statistical Analysis), Table [X], Results" },
+        { g: "B", t: "08. Unadjusted Confounding / Residual Bias", c: "Important confounders such as [Confounder Z] were not adjusted for.", s: "We expanded the multivariable model to adjust for [Confounder Z] alongside age, sex, and baseline severity, and added an E-value sensitivity calculation (E = [2.35] for point estimate, [1.68] for lower CI) indicating that an unmeasured confounder would require substantial association with both exposure and outcome to nullify the finding.", a: "Methods (Sensitivity Analysis), Table [X], Discussion" },
+        { g: "B", t: "09. Calibration vs. Discrimination Only Reporting", c: "AUROC alone does not show whether predicted probabilities are clinically reliable.", s: "We added calibration slope ([0.96]), calibration-in-the-large ([0.02]), Brier score ([0.118]), decile calibration plots with 95% bootstrap intervals, and decision curve analysis across threshold probabilities [0.05-0.60] (Figure [X]).", a: "Results (Model Calibration & Clinical Utility), Figure [X]" },
+        { g: "B", t: "10. Proportional Hazards Assumption Violation in Cox Models", c: "Did the authors test the proportional hazards assumption?", s: "We evaluated Schoenfeld residuals globally (P = [0.42]) and per covariate (all P > [0.15]; Figure S[X]). For time-varying [Covariate W] where P = [0.03], we replaced standard terms with a stratified/time-interaction specification and updated Table [X].", a: "Methods, Supplementary Figure S[X], Table [X]" },
+        { g: "C", t: "11. Illegible Figure Labels / Low Resolution Upon Scaling", c: "Text in Figure [X] is too small and labels overlap in the multi-panel layout.", s: "We regenerated all figures at 400 dpi (vector PDF with embedded TrueType fonts) calibrated so every axis tick and annotation prints at >= 7.0 pt when scaled to journal column width, removed overlapping callouts, and replaced rainbow fills with a colorblind-safe dual-tone palette.", a: "Revised Figures [1-X]" },
+        { g: "C", t: "12. Missing Reporting Guideline Checklist (TRIPOD / PRISMA / CONSORT)", c: "Please align reporting with PRISMA 2020 / TRIPOD+AI / STROBE guidelines.", s: "We completed the full [PRISMA 2020 / TRIPOD+AI] checklist (Supplementary File S1), synchronized exact database deduplication counts in Figure 1 so n_identified - n_duplicates = n_screened, and added item-by-item page cross-references.", a: "Figure 1, Methods, Supplementary File S1" },
+        { g: "C", t: "13. Code, Prompt, or Parameter Reproducibility Gap", c: "Preprocessing parameters and model seeds are insufficiently documented.", s: "We added a dedicated Reproducibility table detailing software versions, random seeds, hyperparameter search bounds, and exact preprocessing cutoffs in Appendix A, and deposited anonymized scripts in a public MIT repository ([URL]).", a: "Appendix A, Code Availability Statement" },
+        { g: "C", t: "14. Overstated Causal Claims in Observational Data", c: "Causal language such as 'proves' or 'drives' should be softened.", s: "We audited the entire manuscript to replace causal phrasing with associational language ('was associated with', 'predicted') and added explicit wording in the Abstract and Discussion noting that observational designs cannot establish causality.", a: "Abstract, Results, Discussion" },
+        { g: "C", t: "15. Unclear Ablation or Feature Contribution Breakdown", c: "It is unclear which components drive the performance gain.", s: "We added an ablation table isolating each module (baseline vs. +Module A vs. +Module B vs. full model) on identical folds with 95% bootstrap confidence intervals and paired statistical tests (Table [X]).", a: "Results (Ablation Study), Table [X]" },
+        { g: "D", t: "16. Out-of-Scope Wet-Lab or Prospective Clinical Trial Request", c: "The authors should run a prospective randomized trial or wet-lab knockout assay.", s: "We agree that prospective validation and mechanistic perturbation represent critical next steps. However, executing a multi-year clinical trial or animal knockout assay lies outside the scope of this computational/retrospective study. We have explicitly stated this boundary in Limitations and outlined the exact protocol required for future prospective testing.", a: "Discussion (Limitations & Future Work)" },
+        { g: "D", t: "17. Reviewer Requests Removing a Methodologically Required Adjustment", c: "Please report unadjusted univariate results instead of the propensity-weighted model.", s: "We retained the propensity-weighted model as the primary analysis because baseline confounding (SMD > 0.25 on [Covariates]) would otherwise bias treatment effect estimates. To address the reviewer's request transparently, we now report the unadjusted estimates side-by-side in Table [X] and explain why covariate adjustment is necessary.", a: "Results, Table [X], Methods" },
+        { g: "D", t: "18. Request for Proprietary or Restricted Patient-Level Data Sharing", c: "Individual patient data must be uploaded publicly to a repository.", s: "Under institutional ethics approval ([IRB ID]), raw patient-level records cannot be placed in an unrestricted public repository due to re-identification risk. We now provide complete de-identified summary matrices, synthetic demo inputs matching all schema constraints, and controlled-access request instructions in the Data Availability section.", a: "Data Availability Statement" },
+        { g: "D", t: "19. Contradictory Suggestions Between Reviewer 1 and Reviewer 2", c: "R1 asks for shorter Methods; R2 asks for full mathematical derivation.", s: "To satisfy both clarity and technical completeness, we streamlined the main-text Methods to a concise procedural summary while placing full mathematical derivations, hyperparameter grids, and sensitivity tables in Supplementary Note S[X].", a: "Methods and Supplementary Note S[X]" },
+        { g: "D", t: "20. Minor Notation / Terminology Preference", c: "Prefer term [A] over [B] and clarify metric definitions.", s: "We standardized terminology to [Term A] throughout the main text, figures, and tables, and added explicit mathematical definitions for [Metric 1] and [Metric 2] at first mention in Methods.", a: "All sections, Methods, Tables [1-X]" }
+      ];
+
+      var listEl = document.getElementById("reb-list");
+      var searchEl = document.getElementById("reb-search");
+      var groupEl = document.getElementById("reb-group");
+      var statusEl = document.getElementById("reb-status");
+
+      function render() {
+        var q = (searchEl.value || "").trim().toLowerCase();
+        var grp = groupEl.value || "all";
+        listEl.textContent = "";
+        var shown = 0;
+
+        PATTERNS.forEach(function (p) {
+          if (grp !== "all" && p.g !== grp) return;
+          var blob = (p.t + " " + p.c + " " + p.s + " " + p.a).toLowerCase();
+          if (q && blob.indexOf(q) === -1) return;
+          shown += 1;
+
+          var card = document.createElement("article");
+          card.className = "pattern-card";
+
+          var head = document.createElement("div");
+          head.className = "bib-card-head";
+          var title = document.createElement("strong");
+          title.textContent = p.t;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn";
+          btn.textContent = "Copy Script";
+          btn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(p.s).then(function () {
+                statusEl.textContent = "Copied pattern " + p.t.slice(0, 2) + ".";
+              });
+            }
+          });
+          head.appendChild(title);
+          head.appendChild(btn);
+          card.appendChild(head);
+
+          var crit = document.createElement("p");
+          crit.className = "bib-card-meta";
+          crit.textContent = "Reviewer Critique: \"" + p.c + "\"";
+          card.appendChild(crit);
+
+          var quote = document.createElement("div");
+          quote.className = "pattern-quote";
+          quote.textContent = p.s;
+          card.appendChild(quote);
+
+          var act = document.createElement("p");
+          act.className = "bib-card-meta";
+          act.textContent = "Action Marker: " + p.a;
+          card.appendChild(act);
+
+          listEl.appendChild(card);
+        });
+        statusEl.textContent = "Showing " + shown + " of " + PATTERNS.length + " patterns.";
+      }
+
+      searchEl.addEventListener("input", render);
+      groupEl.addEventListener("change", render);
+      render();
+    })();
+  </script>
+  <script src="beacon.js" defer></script>
+</body>
+</html>

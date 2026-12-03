@@ -315,13 +315,10 @@ footer {
 
 .tablist {
   display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 4px 6px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 20px;
-  scroll-snap-type: inline proximity;
 }
 
 .tablist::-webkit-scrollbar {
@@ -762,4 +759,200 @@ footer {
   font-size: 0.9rem;
   color: var(--ink);
   overflow-x: auto;
+}
+
+
+/* Wave 3: 6-in-1 Tools (BibTeX Auditor, Three-Line Table, DPI/CVD QA) & Cheat Sheet Pages */
+.badge-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.badge-ok { background: var(--accent-soft); color: var(--accent); }
+.badge-warn { background: #fef3c7; color: #8a4b08; }
+.badge-danger { background: var(--rose-soft); color: var(--rose-ink); }
+.badge-muted { background: #f0f1f4; color: var(--muted); }
+
+.bib-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.bib-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+.bib-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.bib-card-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.bib-card-meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.academic-table-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.academic-table-caption {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.academic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.academic-table thead tr {
+  border-top: 2px solid #1f2226;
+  border-bottom: 1px solid #1f2226;
+}
+
+.academic-table tbody tr:last-child {
+  border-bottom: 2px solid #1f2226;
+}
+
+.academic-table th,
+.academic-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border: 0;
+}
+
+.academic-table th.num,
+.academic-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dropzone.is-dragover,
+.dropzone:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.canvas-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 780px) {
+  .canvas-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cvd-canvas-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.cvd-canvas-box canvas {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  background: #ffffff;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.pattern-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.pattern-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.pattern-quote {
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin: 10px 0;
+}
+
+.spec-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.callout-strip {
+  background: var(--accent-soft);
+  border: 1px solid rgba(47, 134, 141, 0.28);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0;
 }

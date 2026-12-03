@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Free Browser Academic Tools — De-AI Linter, 7 pt Font Calibrator &amp; LaTeX Escaper | Alcyone</title>
-  <meta name="description" content="Zero-upload client-side research utilities: detect LLM prose clichés without altering p-values, calibrate Matplotlib/ggplot2 font sizes for >=7 pt print legibility, and escape LaTeX booktabs cells safely." />
+  <title>6-in-1 Free Browser Academic Tools — De-AI, BibTeX Retraction, Three-Line Tables &amp; DPI/CVD QA | Alcyone</title>
+  <meta name="description" content="Zero-upload 6-in-1 browser research toolkit: De-AI prose & numeric linter, 7 pt print font calibrator, OT1-safe LaTeX escaper, Crossref/OpenAlex BibTeX retraction verifier, CSV-to-booktabs three-line table builder, and figure DPI/colorblindness QA." />
   <link rel="canonical" href="https://alcyonecraft.github.io/tools.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Alcyone Free Academic Browser Tools (100% Client-Side)" />
-  <meta property="og:description" content="Audit academic manuscripts for LLM clichés &amp; placeholder leaks, calibrate >=7 pt journal print typography, and escape LaTeX table cells locally." />
+  <meta property="og:title" content="Alcyone 6-in-1 Free Academic Browser Tools (100% Client-Side)" />
+  <meta property="og:description" content="Audit manuscripts for LLM clichés, verify BibTeX DOIs against retractions, build best-bolded three-line tables, and test figure print DPI & colorblindness locally." />
   <meta property="og:url" content="https://alcyonecraft.github.io/tools.html" />
   <meta property="og:image" content="https://alcyonecraft.github.io/assets/bundle_thumb.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -18,11 +18,11 @@
     <div class="container topbar-inner">
       <a class="brand" href="index.html">ALCYONE</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="tools.html">Free Tools</a>
+        <a href="tools.html">Free Tools (6-in-1)</a>
         <a href="index.html#gallery">Gallery</a>
-        <a href="index.html#bundle">7-in-1 Bundle</a>
+        <a href="index.html#bundle">Bundle</a>
         <a href="index.html#pricing">Catalog</a>
-        <a href="guides.html">Guides</a>
+        <a href="guides.html">Guides &amp; PDFs</a>
         <a href="https://github.com/alcyonecraft" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -30,20 +30,24 @@
 
   <main class="container">
     <section class="hero" style="padding-bottom: 12px;">
-      <span class="privacy-badge">Runs 100% locally in your browser · Zero manuscript text uploaded</span>
-      <h1>Free Manuscript &amp; Figure QA Utilities</h1>
+      <span class="privacy-badge">6-in-1 Toolkit · Runs 100% locally in your browser · Zero manuscript text or images uploaded</span>
+      <h1>Free Manuscript, Citation &amp; Figure QA Utilities</h1>
       <p class="subtitle">
-        Catch LLM prose clichés and numeric drift before submission, calibrate Matplotlib or ggplot2 typography above the 7 pt print floor, and copy OT1-safe LaTeX table cells in seconds.
+        Catch LLM prose clichés and numeric drift, audit BibTeX DOIs against Crossref &amp; OpenAlex retractions, convert CSV benchmarks into best-bolded LaTeX/Word three-line tables, and verify print DPI &amp; colorblind legibility before submission.
       </p>
     </section>
 
     <section class="tabs-shell">
       <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Free academic utilities">
-        <button type="button" role="tab" id="tab-deai" aria-selected="true" focusgroupstart>De-AI &amp; Numeric Linter</button>
-        <button type="button" role="tab" id="tab-fonts" aria-selected="false">Print-Width Font Calibrator</button>
-        <button type="button" role="tab" id="tab-latex" aria-selected="false">Palette &amp; LaTeX Escaper</button>
+        <button type="button" role="tab" id="tab-deai" aria-selected="true" focusgroupstart>1. De-AI &amp; Numeric Linter</button>
+        <button type="button" role="tab" id="tab-fonts" aria-selected="false">2. Print-Width Font Calibrator</button>
+        <button type="button" role="tab" id="tab-latex" aria-selected="false">3. Palette &amp; LaTeX Escaper</button>
+        <button type="button" role="tab" id="tab-bib" aria-selected="false">4. BibTeX &amp; Retraction Auditor</button>
+        <button type="button" role="tab" id="tab-table" aria-selected="false">5. CSV &rarr; Three-Line Table</button>
+        <button type="button" role="tab" id="tab-dpi" aria-selected="false">6. Figure DPI &amp; CVD QA</button>
       </div>
 
+      <!-- TAB 1: DE-AI & NUMERIC LINTER -->
       <div role="tabpanel" id="panel-deai" aria-labelledby="tab-deai" tabindex="0">
         <div class="panel-card">
           <h2 class="section-title">Academic De-AI Prose &amp; Numeric Guard</h2>
@@ -85,6 +89,7 @@
         </div>
       </div>
 
+      <!-- TAB 2: PRINT-WIDTH FONT CALIBRATOR -->
       <div role="tabpanel" id="panel-fonts" aria-labelledby="tab-fonts" hidden="until-found">
         <div class="panel-card">
           <h2 class="section-title">Journal Print-Width Font Calibrator (&gt;= 7 pt)</h2>
@@ -128,18 +133,18 @@
           </div>
 
           <div class="tool-cta">
-            <span>Skip manual layout debugging with 8 Python &amp; 6 R ready-to-run journal templates + automated overlap QA.</span>
+            <span>Skip manual layout debugging with Python, R &amp; Clinical Prediction journal templates + automated overlap QA.</span>
             <div class="btn-row">
               <a class="btn" href="https://pypi.org/project/alcyone-fig-qa/?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">PyPI CLI (<code>pip install alcyone-fig-qa</code>)</a>
-              <a class="btn" href="https://github.com/alcyonecraft/alcyone-fig-qa?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Figure QA CLI (GitHub)</a>
-              <a class="btn" href="https://github.com/alcyonecraft/publication-figure-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Free Python MIT Repo</a>
-              <a class="btn" href="https://github.com/alcyonecraft/r-biomed-figure-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Free R MIT Repo</a>
-              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/complete-researcher-suite/LAUNCH20?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">7-in-1 Suite (LAUNCH20 Auto-Applied)</a>
+              <a class="btn" href="https://github.com/alcyonecraft/publication-figure-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Python MIT Repo</a>
+              <a class="btn" href="https://github.com/alcyonecraft/r-biomed-figure-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">R MIT Repo</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/complete-researcher-suite/LAUNCH20?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=font_tool" target="_blank" rel="noopener">Full Suite (LAUNCH20 Auto-Applied)</a>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- TAB 3: PALETTE & OT1-SAFE LATEX ESCAPER -->
       <div role="tabpanel" id="panel-latex" aria-labelledby="tab-latex" hidden="until-found">
         <div class="panel-card">
           <h2 class="section-title">Soft-Academic Dual-Tone Palette &amp; OT1-Safe LaTeX Escaper</h2>
@@ -171,6 +176,181 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 4: BIBTEX & DOI RETRACTION AUDITOR -->
+      <div role="tabpanel" id="panel-bib" aria-labelledby="tab-bib" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="section-title">BibTeX &amp; DOI Retraction Verifier (Crossref + OpenAlex)</h2>
+          <p class="section-sub">Parses <code>.bib</code> entries or raw DOIs locally in your browser and queries Crossref + OpenAlex public APIs directly to flag retracted papers, title mismatches, and unresolvable hallucinated DOIs.</p>
+
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <button type="button" class="btn btn-primary" id="btn-bib-verify">Verify Citations Now</button>
+            <button type="button" class="btn" id="btn-bib-sample">Load Sample BibTeX</button>
+            <button type="button" class="btn" id="btn-bib-copy">Copy Markdown Audit</button>
+            <button type="button" class="btn" id="btn-bib-clear">Clear</button>
+          </div>
+
+          <div class="tool-grid">
+            <div>
+              <label class="tool-label" for="bib-input">Paste BibTeX entries (<code>@article{...}</code>) or one DOI per line</label>
+              <textarea id="bib-input" class="tool-textarea" placeholder="Paste .bib entries or DOIs here..."></textarea>
+              <p class="status-note" id="bib-status" role="status" aria-live="polite"></p>
+            </div>
+            <div>
+              <div class="stat-strip">
+                <div class="stat-box"><span class="stat-value" id="bib-stat-verified">0</span><span class="stat-label">Verified</span></div>
+                <div class="stat-box"><span class="stat-value" id="bib-stat-retracted">0</span><span class="stat-label">Retracted Alert</span></div>
+                <div class="stat-box"><span class="stat-value" id="bib-stat-flagged">0</span><span class="stat-label">Mismatch / Unresolved</span></div>
+              </div>
+              <span class="tool-label">5-State Citation Audit Results</span>
+              <div id="bib-results" class="bib-results">
+                <div class="bib-card">Click <strong>Verify Citations Now</strong> to query Crossref &amp; OpenAlex live from your browser.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-cta">
+            <span>Want automated CI citation checks or live PubMed / Google Scholar / arXiv / GEO browser sidebar badges?</span>
+            <div class="btn-row">
+              <a class="btn" href="https://pypi.org/project/alcyone-cite-audit/?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=bib_tool" target="_blank" rel="noopener">PyPI CLI (<code>alcyone-cite-audit</code>)</a>
+              <a class="btn" href="https://github.com/alcyonecraft/paperguard-citecheck?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=bib_tool" target="_blank" rel="noopener">PaperGuard Chrome Extension (MIT)</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/academic-agent-skill-pack/LAUNCH20?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=bib_tool" target="_blank" rel="noopener">Full Anti-Hallucination Pack</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: CSV / TSV -> PUBLICATION THREE-LINE TABLE -->
+      <div role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="section-title">CSV / TSV &rarr; Publication Three-Line Table (LaTeX + Word)</h2>
+          <p class="section-sub">Converts benchmark CSV/TSV data into top/mid/bottom-rule academic tables with automatic best-value bolding, runner-up underlining, and OT1-safe LaTeX escaping.</p>
+
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <button type="button" class="btn btn-primary" id="btn-table-sample-ml">Load ML Benchmark Sample</button>
+            <button type="button" class="btn" id="btn-table-sample-clin">Load Clinical Cohort Sample</button>
+            <button type="button" class="btn" id="btn-table-copy-tex">Copy LaTeX (<code>booktabs</code>)</button>
+            <button type="button" class="btn" id="btn-table-copy-html">Copy HTML Table</button>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label class="tool-label" for="table-caption">Table Caption</label>
+              <input id="table-caption" class="tool-input" type="text" value="Cross-validation performance across benchmark cohorts (best bold, second underlined)." />
+            </div>
+            <div>
+              <label class="tool-label" for="table-direction">Numeric Ranking Direction</label>
+              <select id="table-direction" class="tool-select">
+                <option value="max">Higher is better (auto-bold max, underline 2nd)</option>
+                <option value="min">Lower is better (auto-bold min, underline 2nd)</option>
+                <option value="none">Plain formatting (no bold/underline)</option>
+              </select>
+            </div>
+            <div>
+              <label class="tool-label" for="table-ignore-cols">Skip Ranking in First N Columns</label>
+              <input id="table-ignore-cols" class="tool-input" type="number" min="0" max="5" step="1" value="1" />
+            </div>
+          </div>
+
+          <div class="tool-grid">
+            <div>
+              <label class="tool-label" for="table-input">Paste CSV or Tab-Separated Data</label>
+              <textarea id="table-input" class="tool-textarea" style="min-height: 200px;"></textarea>
+              <p class="status-note" id="table-status" role="status" aria-live="polite"></p>
+            </div>
+            <div>
+              <span class="tool-label">Live Three-Line Academic Preview</span>
+              <div id="table-preview-wrap" class="academic-table-wrap"></div>
+              <span class="tool-label">Generated LaTeX (<code>booktabs</code> + OT1-Safe)</span>
+              <pre id="table-latex-out" class="code-preview" style="max-height: 210px;"></pre>
+            </div>
+          </div>
+
+          <div class="tool-cta">
+            <span>Need automated pandas pipelines for baseline Clinical Table 1 (mean &plusmn; SD, IQR, SMD, P-values) &amp; styled Word <code>.docx</code>?</span>
+            <div class="btn-row">
+              <a class="btn" href="https://github.com/alcyonecraft/journal-tables-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=table_tool" target="_blank" rel="noopener">Free Tables MIT Repo</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/journal-tables-kit/LAUNCH20?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=table_tool" target="_blank" rel="noopener">Full Tables Kit (LAUNCH20 Auto-Applied)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: FIGURE DPI, PRINT-WIDTH & COLORBLINDNESS QA -->
+      <div role="tabpanel" id="panel-dpi" aria-labelledby="tab-dpi" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="section-title">Figure Print DPI, Aspect Ratio &amp; Colorblindness Simulator</h2>
+          <p class="section-sub">Inspect any local PNG/JPG/SVG figure completely offline inside an HTML5 canvas: verify real print DPI at your target journal column width and simulate Deuteranopia, Protanopia, Tritanopia, and Grayscale print.</p>
+
+          <div id="dpi-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a figure image or click to select">
+            <strong>Drop PNG / JPG / SVG here</strong> or click to browse locally (zero files leave your device).
+            <input id="dpi-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display: none;" />
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label class="tool-label" for="dpi-width-preset">Target Journal Column Width</label>
+              <select id="dpi-width-preset" class="tool-select">
+                <option value="7.20">Nature / Lancet Double Column (7.20 in)</option>
+                <option value="7.16">IEEE / CVPR Double Column (7.16 in)</option>
+                <option value="6.50">A4 Full Text Width (6.50 in)</option>
+                <option value="3.50">Single Column (3.50 in)</option>
+              </select>
+            </div>
+            <div>
+              <label class="tool-label" for="dpi-cvd-mode">Vision / Print Simulation Mode</label>
+              <select id="dpi-cvd-mode" class="tool-select">
+                <option value="deuteranopia">Deuteranopia (Red-Green, most common)</option>
+                <option value="protanopia">Protanopia (Red-Weak)</option>
+                <option value="tritanopia">Tritanopia (Blue-Yellow)</option>
+                <option value="grayscale">Grayscale Laser Print</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button type="button" class="btn btn-primary" id="btn-dpi-demo" style="width: 100%;">Load Built-In Demo Figure</button>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-box"><span class="stat-value" id="dpi-val-px">—</span><span class="stat-label">Image Resolution (px)</span></div>
+            <div class="stat-box"><span class="stat-value" id="dpi-val-eff">—</span><span class="stat-label">Effective Print DPI</span></div>
+            <div class="stat-box"><span class="stat-value" id="dpi-val-verdict">—</span><span class="stat-label">Journal Threshold QA</span></div>
+          </div>
+          <p class="status-note" id="dpi-status" role="status" aria-live="polite"></p>
+
+          <div class="canvas-pair">
+            <div class="cvd-canvas-box">
+              <span class="tool-label">Original Figure</span>
+              <canvas id="canvas-orig" width="640" height="400"></canvas>
+            </div>
+            <div class="cvd-canvas-box">
+              <span class="tool-label" id="cvd-sim-label">Simulated: Deuteranopia</span>
+              <canvas id="canvas-sim" width="640" height="400"></canvas>
+            </div>
+          </div>
+
+          <div class="tool-cta">
+            <span>Automate vector PDF font-size auditing (&gt;= 7 pt floor) and text-overlap detection in CI or locally.</span>
+            <div class="btn-row">
+              <a class="btn" href="https://pypi.org/project/alcyone-fig-qa/?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=dpi_tool" target="_blank" rel="noopener">PyPI CLI (<code>alcyone-fig-qa</code>)</a>
+              <a class="btn" href="https://github.com/alcyonecraft/clinical-prediction-starter?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=dpi_tool" target="_blank" rel="noopener">Clinical Prediction MIT Repo</a>
+              <a class="btn btn-primary" href="https://alcyonecraft.gumroad.com/l/publication-figure-kit/LAUNCH20?utm_source=website&amp;utm_medium=free_tool&amp;utm_campaign=dpi_tool" target="_blank" rel="noopener">Python Figure Kit (LAUNCH20)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout-strip" aria-label="Free printable PDF cheat sheets">
+      <div>
+        <span class="card-kicker">Free Printable Lead Magnets · PDF &amp; Web</span>
+        <h2 class="section-title" style="margin-bottom: 4px;">Need offline submission checklists &amp; rebuttal scripts?</h2>
+        <p class="section-sub" style="margin-bottom: 0;">Download our 2 printable cheat sheets: Journal Figure/Table Specs (Nature/Lancet/IEEE/CVPR) and 20 Peer-Review Rebuttal Templates.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="cheatsheet-specs.html">Journal Specs Cheat Sheet</a>
+        <a class="btn" href="cheatsheet-rebuttal.html">20 Rebuttal Patterns</a>
+      </div>
     </section>
 
     <section class="cli-strip" aria-label="Open-source CLI packages and launch discount">
@@ -178,12 +358,12 @@
         <div>
           <span class="card-kicker">Open-Source Python CLIs · MIT</span>
           <h2 class="section-title" style="margin-bottom: 4px;">Run the same checks locally in CI or pre-commit</h2>
-          <p class="section-sub" style="margin-bottom: 0;">Zero-telemetry Python CLIs for De-AI &amp; numeric guards (<code>alcyone-prose-lint</code>), vector PDF font/overlap QA (<code>alcyone-fig-qa</code>), and 5-state DOI verification (<code>alcyone-cite-audit</code>).</p>
+          <p class="section-sub" style="margin-bottom: 0;">Zero-telemetry Python CLIs for De-AI &amp; numeric guards (<code>alcyone-prose-lint</code>), vector PDF font/overlap QA (<code>alcyone-fig-qa</code>), 5-state DOI verification (<code>alcyone-cite-audit</code>), and deterministic RIS/BibTeX PRISMA 2020 deduplication (<code>alcyone-prisma-dedup</code>).</p>
         </div>
         <button type="button" id="btn-copy-launch20" class="price-code-btn" data-copy-code="LAUNCH20">Code LAUNCH20: Extra 20% Off (Copy · Auto-Applied on Links)</button>
       </div>
       <div class="cli-cmd-row">
-        <code class="cli-cmd-code">pip install alcyone-prose-lint alcyone-fig-qa alcyone-cite-audit</code>
+        <code class="cli-cmd-code">pip install alcyone-prose-lint alcyone-fig-qa alcyone-cite-audit alcyone-prisma-dedup</code>
         <button type="button" class="btn" id="btn-copy-pip">Copy pip Command</button>
         <span class="copy-toast" id="cli-copy-status" role="status" aria-live="polite"></span>
       </div>
@@ -191,6 +371,7 @@
         <a class="btn" href="https://pypi.org/project/alcyone-prose-lint/?utm_source=website&amp;utm_medium=cli_strip&amp;utm_campaign=pypi_install" target="_blank" rel="noopener">PyPI: alcyone-prose-lint</a>
         <a class="btn" href="https://pypi.org/project/alcyone-fig-qa/?utm_source=website&amp;utm_medium=cli_strip&amp;utm_campaign=pypi_install" target="_blank" rel="noopener">PyPI: alcyone-fig-qa</a>
         <a class="btn" href="https://pypi.org/project/alcyone-cite-audit/?utm_source=website&amp;utm_medium=cli_strip&amp;utm_campaign=pypi_install" target="_blank" rel="noopener">PyPI: alcyone-cite-audit</a>
+        <a class="btn" href="https://github.com/alcyonecraft/alcyone-prisma-dedup?utm_source=website&amp;utm_medium=cli_strip&amp;utm_campaign=pypi_install" target="_blank" rel="noopener">GitHub: alcyone-prisma-dedup</a>
         <a class="btn" href="https://github.com/alcyonecraft?utm_source=website&amp;utm_medium=cli_strip&amp;utm_campaign=github_star" target="_blank" rel="noopener">Star on GitHub</a>
       </div>
     </section>
@@ -201,6 +382,7 @@
       <span>&copy; 2026 Alcyone (alcyonecraft). 100% browser-local academic utilities.</span>
       <div class="footer-links">
         <a href="index.html">Catalog</a>
+        <a href="guides.html">Guides</a>
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
         <a href="refund.html">Refunds</a>

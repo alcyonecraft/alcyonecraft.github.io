@@ -33,8 +33,20 @@
       <span class="pill">Technical Field Guides · Open-Source Cheat Sheets</span>
       <h1>Peer-Review Formatting Baselines</h1>
       <p class="subtitle">
-        Six practical guides paired with free MIT starters and client-side QA tools—focused on preventing figure rejections, hallucinated DOIs, and table formatting drift.
+        Twelve practical guides and two printable PDF cheat sheets paired with free MIT starters, our Chrome MV3 verifier, and 6-in-1 client-side QA tools.
       </p>
+    </section>
+
+    <section class="callout-strip" aria-label="Free printable PDF cheat sheets">
+      <div>
+        <span class="card-kicker">Free Printable PDFs · Ready for Offline Desk Reference</span>
+        <h2 class="section-title" style="margin-bottom: 4px;">Submission Specs &amp; 20 Rebuttal Patterns</h2>
+        <p class="section-sub" style="margin-bottom: 0;">Download our 2-page Nature/Lancet/IEEE figure &amp; table specs sheet and 4-page zero-cliché peer-review response playbook.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="cheatsheet-specs.html">Journal Specs (Web + PDF)</a>
+        <a class="btn" href="cheatsheet-rebuttal.html">20 Rebuttal Patterns (Web + PDF)</a>
+      </div>
     </section>
 
     <section class="section" style="padding-top: 8px;">
@@ -103,10 +115,82 @@
           <div class="card-body">
             <span class="card-kicker">Guide 06 · Client-Side Utilities</span>
             <h3>Zero-Upload Manuscript Pre-Check</h3>
-            <p>Walkthrough of our browser De-AI prose linter, print-width typography calculator, and OT1-safe LaTeX cell escaper.</p>
+            <p>Walkthrough of our 6-in-1 browser De-AI linter, print font calibrator, BibTeX retraction verifier, CSV-to-booktabs builder, and DPI/CVD QA.</p>
             <div class="card-actions">
               <a class="btn btn-primary" href="https://alcyonecraft.hashnode.dev/a-zero-upload-browser-toolkit-for-academic-de-ai-linting-and-7-pt-journal-font-calibration" target="_blank" rel="noopener">Read Guide</a>
               <a class="btn" href="tools.html">Open Tools</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-kicker">Guide 07 · Citation Integrity &amp; MV3</span>
+            <h3>Catching Retracted &amp; Fake DOIs</h3>
+            <p>Audit BibTeX references against Crossref &amp; OpenAlex in your browser, or install PaperGuard / CiteCheck on PubMed, arXiv &amp; GEO.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="tools.html#panel-bib">Open BibTeX Auditor</a>
+              <a class="btn" href="https://github.com/alcyonecraft/paperguard-citecheck" target="_blank" rel="noopener">Chrome MV3 Repo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-kicker">Guide 08 · Browser Table Automation</span>
+            <h3>CSV to Best-Bolded Booktabs</h3>
+            <p>Convert raw CSV/TSV benchmarks into OT1-safe LaTeX booktabs and three-line Word/HTML tables with automatic best bolding.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="tools.html#panel-table">Open Table Builder</a>
+              <a class="btn" href="https://github.com/alcyonecraft/journal-tables-starter" target="_blank" rel="noopener">MIT Repo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-kicker">Guide 09 · Print DPI &amp; Accessibility</span>
+            <h3>Verify Print DPI &amp; Colorblindness</h3>
+            <p>Compute real column-width print DPI at Nature/Lancet/IEEE widths and simulate Deuteranopia, Protanopia, and grayscale offline.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="tools.html#panel-dpi">Open DPI &amp; CVD QA</a>
+              <a class="btn" href="cheatsheet-specs.html">Specs PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-kicker">Guide 10 · Clinical Prediction (A9)</span>
+            <h3>TRIPOD Calibration, DCA &amp; Nomograms</h3>
+            <p>Build bootstrapped calibration curves, Decision Curve Analysis, and native vector nomograms in pure Python &amp; pure ggplot2.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/alcyonecraft/clinical-prediction-starter" target="_blank" rel="noopener">MIT Starter Repo</a>
+              <a class="btn" href="https://alcyonecraft.gumroad.com/l/clinical-prediction-kit?utm_source=website&amp;utm_medium=guides&amp;utm_campaign=a9_guide" target="_blank" rel="noopener">Full A9 Kit</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-kicker">Guide 11 · PRISMA 2020 CLI</span>
+            <h3>Deterministic RIS/BibTeX/NBIB Dedup</h3>
+            <p>Reconcile PubMed, Scopus, and Embase exports with 3-tier DOI/PMID/title matching and auditable PRISMA count JSON outputs.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/alcyonecraft/alcyone-prisma-dedup" target="_blank" rel="noopener">MIT CLI Repo</a>
+              <a class="btn" href="https://github.com/alcyonecraft/prisma2020-starter" target="_blank" rel="noopener">PRISMA Starter</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-kicker">Guide 12 · Revision Strategy</span>
+            <h3>20 Peer-Review Rebuttal Patterns</h3>
+            <p>Copy-ready, evidence-first scripts for missing external validation, imputation, FDR control, and polite out-of-scope pushback.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="cheatsheet-rebuttal.html">Open Playbook</a>
+              <a class="btn" href="assets/guides/alcyone-rebuttal-20-patterns.pdf" download>Download PDF</a>
             </div>
           </div>
         </article>
